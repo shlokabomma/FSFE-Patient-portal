@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patient Portal for managing appointments and medical information">
+    <title>Patient Portal</title>
+    <link rel="stylesheet" href="PatientPortalstyle.css">
+</head>
+<body>
+
+    <!-- Login and Registration -->
+    <main id="authPage" class="auth-container">
+        <section class="auth-card">
+            <h1>CareConnect</h1>
+            <p class="subtitle">Your Health, One Click Away</p>
+
+            <form id="loginForm">
+                <h2>Patient Login</h2>
+
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required>
+
+                <button type="submit">Login</button>
+
+                <p>New patient?
+                    <a href="#" id="showRegister">Register here</a>
+                </p>
+                <p id="loginMessage" class="message" aria-live="polite"></p>
+            </form>
+
+            <form id="registerForm" class="hidden">
+                <h2>Patient Registration</h2>
+
+                <label for="patientName">Full Name</label>
+                <input type="text" id="patientName" required>
+
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail" required>
+
+                <label for="patientPhone">Phone Number</label>
+                <input type="tel" id="patientPhone"
+                       pattern="[0-9]{10}" maxlength="10"
+                       placeholder="10-digit number" required>
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword"
+                       minlength="6" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       minlength="6" required>
+
+                <button type="submit">Register</button>
+
+                <p>Already registered?
+                    <a href="#" id="showLogin">Login here</a>
+                </p>
+                <p id="registerMessage" class="message"
+                   aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Patient Dashboard -->
+    <div id="dashboard" class="hidden">
+
+        <header class="topbar">
+            <h1>CareConnect</h1>
+            <button id="logoutBtn" class="logout">Logout</button>
+        </header>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <button class="nav-btn active" data-page="home">Dashboard</button>
+            <button class="nav-btn" data-page="profile">My Profile</button>
+            <button class="nav-btn" data-page="appointments">Appointments</button>
+            <button class="nav-btn" data-page="records">Medical Records</button>
+            <button class="nav-btn" data-page="prescriptions">Prescriptions</button>
+        </nav>
+
+        <main class="content">
+
+            <!-- Home -->
+            <section id="home" class="page">
+                <h2>Welcome, <span id="welcomeName">Patient</span>!</h2>
+                <p>Welcome to your personal healthcare dashboard.</p>
+
+                <div class="card-grid">
+                    <article class="info-card">
+                        <h3>Appointments</h3>
+                        <p>Book and manage your appointments.</p>
+                        <button data-go="appointments">View Appointments</button>
+                    </article>
+
+                    <article class="info-card">
+                        <h3>Medical Records</h3>
+                        <p>View your medical information.</p>
+                        <button data-go="records">View Records</button>
+                    </article>
+
+                    <article class="info-card">
+                        <h3>Prescriptions</h3>
+                        <p>Check your prescription details.</p>
+                        <button data-go="prescriptions">View Prescriptions</button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Profile -->
+            <section id="profile" class="page hidden">
+                <h2>My Profile</h2>
+                <article class="panel">
+                    <p><strong>Name:</strong> <span id="profileName"></span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                    <p><strong>Phone:</strong> <span id="profilePhone"></span></p>
+                </article>
+            </section>
+
+            <!-- Appointments -->
+            <section id="appointments" class="page hidden">
+                <h2>Book an Appointment</h2>
+
+                <form id="appointmentForm" class="panel">
+                    <label for="doctor">Select Doctor</label>
+                    <select id="doctor" required>
+                        <option value="">Choose a doctor</option>
+                        <option>Dr. Ananya - General Physician</option>
+                        <option>Dr. Rahul - Cardiologist</option>
+                        <option>Dr. Priya - Dermatologist</option>
+                    </select>
+
+                    <label for="appointmentDate">Appointment Date</label>
+                    <input type="date" id="appointmentDate" required>
+
+                    <label for="appointmentTime">Appointment Time</label>
+                    <input type="time" id="appointmentTime" required>
+
+                    <button type="submit">Book Appointment</button>
+                    <p id="appointmentMessage" class="message"
+                       aria-live="polite"></p>
+                </form>
+
+                <h2>My Appointments</h2>
+                <div id="appointmentList" class="panel">
+                    <p>No appointments booked yet.</p>
+                </div>
+            </section>
+
+            <!-- Medical Records -->
+            <section id="records" class="page hidden">
+                <h2>Medical Records</h2>
+                <article class="panel">
+                    <p><strong>Record 1:</strong> General Health Check-up</p>
+                    <p><strong>Date:</strong> 10-11-2026</p>
+                    <p><strong>Doctor:</strong> Dr. Ananya</p>
+                    <hr>
+                    <p><strong>Record 2:</strong> Blood Test</p>
+                    <p><strong>Date:</strong> 15-11-2026</p>
+                    <p><strong>Status:</strong> Sample record</p>
+                </article>
+            </section>
+
+            <!-- Prescriptions -->
+            <section id="prescriptions" class="page hidden">
+                <h2>Prescriptions</h2>
+                <article class="panel">
+                    <p><strong>Medicine:</strong> Sample Medicine A</p>
+                    <p><strong>Dosage:</strong> As directed by doctor</p>
+                    <p><strong>Note:</strong> Demonstration data only.</p>
+                </article>
+            </section>
+
+            <!-- Fetch API demonstration -->
+            <section class="panel api-panel">
+                <h3>Sample Doctor Information</h3>
+                <p>Click below to load sample data using the Fetch API.</p>
+                <button id="loadDoctorBtn">Load Sample Data</button>
+                <p id="doctorData" aria-live="polite"></p>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 CareConnect Patient Portal</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
